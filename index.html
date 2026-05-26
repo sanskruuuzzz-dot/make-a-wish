@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cute Birthday Cake 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(to bottom,#ffe6f2,#fff0f7);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:relative;
+}
+
+/* Cute Decorations */
+
+.banner{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+    font-size:2.5rem;
+    color:#ff66b3;
+    font-weight:700;
+    text-shadow:0 0 10px white;
+}
+
+.hearts{
+    position:absolute;
+    font-size:2rem;
+    animation:float 5s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0px);}
+}
+
+/* Cake */
+
+.cake-container{
+    position:relative;
+    margin-top:80px;
+}
+
+.cake{
+    position:relative;
+    width:320px;
+    height:260px;
+}
+
+/* Bottom Layer */
+
+.layer1{
+    position:absolute;
+    bottom:0;
+    width:320px;
+    height:110px;
+    background:#ff99cc;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(255,105,180,0.4);
+}
+
+/* Middle Layer */
+
+.layer2{
+    position:absolute;
+    bottom:90px;
+    left:40px;
+    width:240px;
+    height:85px;
+    background:#ff66b3;
+    border-radius:20px;
+}
+
+/* Top Layer */
+
+.layer3{
+    position:absolute;
+    bottom:160px;
+    left:80px;
+    width:160px;
+    height:65px;
+    background:#ff3399;
+    border-radius:20px;
+}
+
+/* Frosting */
+
+.frost{
+    position:absolute;
+    width:100%;
+    height:18px;
+    background:white;
+    border-radius:20px;
+    top:0;
+}
+
+/* Candles */
+
+.candles{
+    position:absolute;
+    bottom:220px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:20px;
+}
+
+.candle{
+    width:14px;
+    height:55px;
+    background:white;
+    border-radius:10px;
+    position:relative;
+}
+
+.flame{
+    width:20px;
+    height:30px;
+    background:gold;
+    border-radius:50%;
+    position:absolute;
+    top:-28px;
+    left:-3px;
+    box-shadow:0 0 20px orange;
+    animation:flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker{
+    from{
+        transform:scale(1) rotate(-2deg);
+    }
+    to{
+        transform:scale(1.1) rotate(2deg);
+    }
+}
+
+/* Cute Button */
+
+button{
+    margin-top:50px;
+    padding:16px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff4da6;
+    color:white;
+    font-size:1.1rem;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff66b3;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+/* Message */
+
+.message{
+    margin-top:30px;
+    font-size:2rem;
+    color:#ff3399;
+    opacity:0;
+    transition:1s;
+    text-align:center;
+    font-weight:600;
+}
+
+/* Confetti */
+
+.confetti{
+    position:fixed;
+    width:12px;
+    height:12px;
+    top:-10px;
+    border-radius:50%;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+/* Cute Stars */
+
+.star{
+    position:absolute;
+    color:#ffd633;
+    font-size:1.5rem;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.5;}
+    to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="banner">
+    🎀 Happy Birthday Ved 🎀
+</div>
+
+<div class="hearts" style="top:120px;left:10%;">💖</div>
+<div class="hearts" style="top:160px;right:12%;">✨</div>
+<div class="hearts" style="bottom:100px;left:15%;">🧸</div>
+<div class="hearts" style="bottom:120px;right:15%;">🎈</div>
+
+<div class="star" style="top:90px;left:25%;">⭐</div>
+<div class="star" style="top:150px;right:30%;">⭐</div>
+
+<!-- CAKE -->
+
+<div class="cake-container">
+
+    <div class="cake">
+
+        <div class="layer1">
+            <div class="frost"></div>
+        </div>
+
+        <div class="layer2">
+            <div class="frost"></div>
+        </div>
+
+        <div class="layer3">
+            <div class="frost"></div>
+        </div>
+
+        <!-- Candles -->
+
+        <div class="candles">
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<button onclick="blowCandles()">
+    Blow The Candles 💨
+</button>
+
+<div class="message" id="message">
+    🎉 HAPPY BIRTHDAY MY LOVE ❤️🎂
+    <br>
+    Make a wish ✨
+</div>
+
+<script>
+
+function blowCandles(){
+
+    const flames=document.querySelectorAll(".flame");
+
+    flames.forEach(flame=>{
+        flame.style.display="none";
+    });
+
+    document.getElementById("message").style.opacity="1";
+
+    createConfetti();
+}
+
+/* Confetti */
+
+function createConfetti(){
+
+    for(let i=0;i<180;i++){
+
+        const confetti=document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left=Math.random()*100+"vw";
+
+        confetti.style.animationDuration=
+        (Math.random()*3+2)+"s";
+
+        confetti.style.background=
+        `hsl(${Math.random()*360},100%,70%)`;
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
